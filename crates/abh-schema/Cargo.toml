@@ -1,0 +1,10 @@
+[package]
+name = "abh-schema"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "abh-algorithms"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+
+[dependencies]
+abh-graph.workspace = true
+abh-schema.workspace = true
+roaring.workspace = true
+serde.workspace = true
+thiserror.workspace = true

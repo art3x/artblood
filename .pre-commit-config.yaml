@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: artblood-sensitive-data
+        name: Reject BloodHound datasets and sensitive assessment artifacts
+        entry: python scripts/check_sensitive_files.py --staged
+        language: system
+        pass_filenames: false
+        always_run: true

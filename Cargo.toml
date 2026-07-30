@@ -1,0 +1,55 @@
+[workspace]
+members = [
+    "crates/abh-algorithms",
+    "crates/abh-cache",
+    "crates/abh-cli",
+    "crates/abh-graph",
+    "crates/abh-ingest",
+    "crates/abh-mcp",
+    "crates/abh-output",
+    "crates/abh-query",
+    "crates/abh-schema",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "GPL-3.0-only"
+version = "1.0.2"
+authors = ["ArtBlood"]
+
+[workspace.dependencies]
+abh-algorithms = { path = "crates/abh-algorithms" }
+abh-cache = { path = "crates/abh-cache" }
+abh-graph = { path = "crates/abh-graph" }
+abh-ingest = { path = "crates/abh-ingest" }
+abh-mcp = { path = "crates/abh-mcp" }
+abh-output = { path = "crates/abh-output" }
+abh-query = { path = "crates/abh-query" }
+abh-schema = { path = "crates/abh-schema" }
+
+anyhow = "1"
+blake3 = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+libc = "0.2"
+memmap2 = "0.9"
+pest = "2"
+pest_derive = "2"
+rayon = "1"
+regex = "1"
+rmcp = { version = "2.2", features = ["server", "transport-io", "schemars"] }
+roaring = "0.10"
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"

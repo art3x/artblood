@@ -1,0 +1,18 @@
+[package]
+name = "abh-cache"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+
+[dependencies]
+abh-graph.workspace = true
+abh-schema.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+chrono.workspace = true
+memmap2.workspace = true
+roaring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

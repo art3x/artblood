@@ -1,0 +1,7 @@
+query = _{ SOI ~ function ~ EOI }
+function = { ident ~ "(" ~ args? ~ ")" }
+ident = @{ (ASCII_ALPHA | "_") ~ (ASCII_ALPHANUMERIC | "_" | "-")* }
+args = { (quoted | bracketed | function | (!")" ~ ANY))* }
+quoted = @{ "\"" ~ ("\\\"" | !"\"" ~ ANY)* ~ "\"" | "'" ~ (!"'" ~ ANY)* ~ "'" }
+bracketed = { "[" ~ (quoted | !"]" ~ ANY)* ~ "]" }
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }

@@ -1,0 +1,32 @@
+# Public-source allowlist
+#
+# Ignore everything by default, while allowing Git to traverse directories.
+# Only the explicit source, build metadata, CI, and public documentation rules
+# below can be tracked.
+*
+!*/
+
+# Public project documentation and repository metadata
+!/.gitignore
+!/.gitattributes
+!/.pre-commit-config.yaml
+!/README.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
+!/media/*.mp4
+!/media/*.gif
+!/media/*.png
+
+# Rust workspace manifests
+!/Cargo.toml
+!/Cargo.lock
+!/crates/*/Cargo.toml
+
+# Rust source, parsers, and tests
+!/crates/**/*.rs
+!/crates/**/*.pest
+
+# CI and source-maintenance scripts
+!/.github/workflows/*.yml
+!/.github/workflows/*.yaml
+!/scripts/*.py
